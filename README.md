@@ -6,4 +6,4 @@
 - Kalıcı veri yöntemi: (sonra yazılacak)
 - Ekran görüntüleri: (sonra)
 - APK bağlantısı: (sonra)
-- Ekran kaydı bağlantısı: (sonra)
+- Ekran kaydı bağlantısı: (sonra gelecek)
