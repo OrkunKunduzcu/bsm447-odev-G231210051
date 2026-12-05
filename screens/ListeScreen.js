@@ -33,7 +33,7 @@ export default function ListeScreen() {
     return (
       <View style={styles.ortala}>
         <ActivityIndicator size="large" />
-        <Text>Yükleniyor…</Text>
+        <Text style={styles.yazi}>Yükleniyor…</Text>
       </View>
     );
   }
@@ -49,6 +49,7 @@ export default function ListeScreen() {
 
   return (
     <FlatList
+      style={styles.kok}
       data={mekanlar}
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => (
@@ -61,8 +62,10 @@ export default function ListeScreen() {
 }
 
 const styles = StyleSheet.create({
-  ortala: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
+  kok: { flex: 1, backgroundColor: "#fff" },
+  ortala: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12, backgroundColor: "#fff" },
+  yazi: { color: "#000" },
   hata: { color: "crimson", textAlign: "center", paddingHorizontal: 24 },
   satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
-  baslik: { fontSize: 18 },
+  baslik: { fontSize: 18, color: "#000" },
 });
