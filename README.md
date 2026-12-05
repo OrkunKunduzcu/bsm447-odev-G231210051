@@ -5,5 +5,5 @@
 - Ek kural: 9 · Paylaş
 - Kalıcı veri yöntemi: (sonra yazılacak)
 - Ekran görüntüleri: (sonra)
-- APK bağlantısı: (sonra)
-- Ekran kaydı bağlantısı: (sonra)
+- APK bağlantısı: (sonra yazılacak)
+- Ekran kaydı bağlantısı: (sonra gelecek)
