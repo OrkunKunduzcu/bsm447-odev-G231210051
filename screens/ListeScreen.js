@@ -1,0 +1,68 @@
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Button, FlatList, StyleSheet, Text, View } from "react-native";
+
+const API_URL = "https://ghibliapi.vercel.app/locations";
+
+export default function ListeScreen() {
+  const [mekanlar, setMekanlar] = useState([]);
+  const [yukleniyor, setYukleniyor] = useState(true);
+  const [hata, setHata] = useState(null);
+
+  async function veriyiCek() {
+    setYukleniyor(true);
+    setHata(null);
+    try {
+      const cevap = await fetch(API_URL);
+      if (!cevap.ok) {
+        throw new Error("Sunucu hatası: " + cevap.status);
+      }
+      const veri = await cevap.json();
+      setMekanlar(veri);
+    } catch (e) {
+      setHata("Veri alınamadı. İnternet bağlantını kontrol et.");
+    } finally {
+      setYukleniyor(false);
+    }
+  }
+
+  useEffect(() => {
+    veriyiCek();
+  }, []);
+
+  if (yukleniyor) {
+    return (
+      <View style={styles.ortala}>
+        <ActivityIndicator size="large" />
+        <Text>Yükleniyor…</Text>
+      </View>
+    );
+  }
+
+  if (hata) {
+    return (
+      <View style={styles.ortala}>
+        <Text style={styles.hata}>{hata}</Text>
+        <Button title="Tekrar dene" onPress={veriyiCek} />
+      </View>
+    );
+  }
+
+  return (
+    <FlatList
+      data={mekanlar}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => (
+        <View style={styles.satir}>
+          <Text style={styles.baslik}>{item.name}</Text>
+        </View>
+      )}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  ortala: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
+  hata: { color: "crimson", textAlign: "center", paddingHorizontal: 24 },
+  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
+  baslik: { fontSize: 18 },
+});
