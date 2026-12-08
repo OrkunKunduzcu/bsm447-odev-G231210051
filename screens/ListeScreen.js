@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Button, FlatList, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Button, FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 
 const API_URL = "https://ghibliapi.vercel.app/locations";
 
@@ -7,6 +7,7 @@ export default function ListeScreen() {
   const [mekanlar, setMekanlar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
+  const [arama, setArama] = useState("");
 
   async function veriyiCek() {
     setYukleniyor(true);
@@ -29,6 +30,10 @@ export default function ListeScreen() {
     veriyiCek();
   }, []);
 
+  const filtrelenmis = mekanlar.filter((mekan) =>
+    mekan.name.toLowerCase().includes(arama.trim().toLowerCase())
+  );
+
   if (yukleniyor) {
     return (
       <View style={styles.ortala}>
@@ -48,16 +53,28 @@ export default function ListeScreen() {
   }
 
   return (
-    <FlatList
-      style={styles.kok}
-      data={mekanlar}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => (
-        <View style={styles.satir}>
-          <Text style={styles.baslik}>{item.name}</Text>
-        </View>
-      )}
-    />
+    <View style={styles.kok}>
+      <TextInput
+        style={styles.arama}
+        placeholder="Mekân ara…"
+        placeholderTextColor="#888"
+        value={arama}
+        onChangeText={setArama}
+        autoCorrect={false}
+        autoCapitalize="none"
+      />
+      <FlatList
+        data={filtrelenmis}
+        keyExtractor={(item) => item.id}
+        keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
+        renderItem={({ item }) => (
+          <View style={styles.satir}>
+            <Text style={styles.baslik}>{item.name}</Text>
+          </View>
+        )}
+      />
+    </View>
   );
 }
 
@@ -66,6 +83,17 @@ const styles = StyleSheet.create({
   ortala: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12, backgroundColor: "#fff" },
   yazi: { color: "#000" },
   hata: { color: "crimson", textAlign: "center", paddingHorizontal: 24 },
+  arama: {
+    margin: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    fontSize: 16,
+    color: "#000",
+    backgroundColor: "#fff",
+  },
+  bos: { textAlign: "center", padding: 24, color: "#555" },
   satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
   baslik: { fontSize: 18, color: "#000" },
 });
