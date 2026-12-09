@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Button, FlatList, StyleSheet, Text, TextInput, View } from "react-native";
-
+import { ActivityIndicator, Button, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 const API_URL = "https://ghibliapi.vercel.app/locations";
 
-export default function ListeScreen() {
+export default function ListeScreen({ navigation }) {
   const [mekanlar, setMekanlar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
@@ -69,9 +68,12 @@ export default function ListeScreen() {
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
         renderItem={({ item }) => (
-          <View style={styles.satir}>
+          <Pressable
+            style={styles.satir}
+            onPress={() => navigation.navigate("Detay", { mekan: item })}
+          >
             <Text style={styles.baslik}>{item.name}</Text>
-          </View>
+          </Pressable>
         )}
       />
     </View>
