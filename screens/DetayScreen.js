@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { cikar, kayitlariGetir, kaydet } from "../storage";
 
 function goster(deger) {
@@ -54,6 +54,20 @@ export default function DetayScreen({ route }) {
     }
   }
 
+  async function paylas() {
+    const baglanti = mekan.url ? "\n" + mekan.url : "";
+    const mesaj =
+      mekan.name +
+      "\nİklim: " + goster(mekan.climate) +
+      "\nArazi: " + goster(mekan.terrain) +
+      baglanti;
+    try {
+      await Share.share({ message: mesaj });
+    } catch (e) {
+      Alert.alert("Paylaşılamadı", "Paylaşma sırasında bir sorun oluştu.");
+    }
+  }
+
   let filmMetni;
   if (filmYukleniyor) {
     filmMetni = "Yükleniyor…";
@@ -78,6 +92,10 @@ export default function DetayScreen({ route }) {
           {kayitli ? "Kaydedilenlerden çıkar" : "Kaydet"}
         </Text>
       </Pressable>
+
+      <Pressable style={styles.paylasDugme} onPress={paylas}>
+        <Text style={styles.paylasYazi}>Paylaş</Text>
+      </Pressable>
     </View>
   );
 }
@@ -95,4 +113,12 @@ const styles = StyleSheet.create({
   },
   dugmeKayitli: { backgroundColor: "#dc2626" },
   dugmeYazi: { color: "#fff", fontSize: 16, fontWeight: "bold" },
+  paylasDugme: {
+    padding: 14,
+    borderRadius: 8,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#2563eb",
+  },
+  paylasYazi: { color: "#2563eb", fontSize: 16, fontWeight: "bold" },
 });
