@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bsm447-odev-G231210051",
+    "name": "Ghibli Mekânlar",
     "slug": "bsm447-odev-G231210051",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,10 +11,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#A6D6F6",
+        "foregroundImage": "./assets/adaptive-icon.png"
       }
     },
     "web": {
@@ -22,4 +20,3 @@
     }
   }
 }
-
