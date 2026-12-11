@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.orkunkunduzcu.ghiblimekanlar",
       "adaptiveIcon": {
         "backgroundColor": "#A6D6F6",
         "foregroundImage": "./assets/adaptive-icon.png"
@@ -17,9 +18,6 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    },
-    "plugins": [
-      "expo-status-bar"
-    ]
+    }
   }
 }
