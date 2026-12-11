@@ -10,7 +10,7 @@ BSM447 Mobil Uygulama Geliştirme · Dönem Ödevi (2026–2027 Güz)
 | Ek kural | 9 · Paylaş |
 | Kalıcı veri yöntemi | AsyncStorage (`@react-native-async-storage/async-storage`) |
 | APK | [APK bağlantısı](https://expo.dev/accounts/0rkun/projects/bsm447-odev-G231210051/builds/279acf2f-0872-4e61-b951-13513b72b049) |
-| Ekran kaydı (en fazla 1 dk) | (bağlantı eklenecek) |
+| Ekran kaydı (en fazla 1 dk) | [Ekran kaydını izle](https://github.com/OrkunKunduzcu/bsm447-odev-G231210051/blob/main/kayit/ekran-kaydi.mp4) |
 
 ## Uygulama
 
