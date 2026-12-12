@@ -67,9 +67,9 @@ export default function ListeScreen({ navigation }) {
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
-        renderItem={({ item }) => (
+        renderItem={({ item ,index}) => (
           <Pressable
-            style={styles.satir}
+            style={[styles.satir ,index % 2 === 0 ? styles.satirCift : styles.satirTek]}
             onPress={() => navigation.navigate("Detay", { mekan: item })}
           >
             <Text style={styles.baslik}>{item.name}</Text>
@@ -97,5 +97,7 @@ const styles = StyleSheet.create({
   },
   bos: { textAlign: "center", padding: 24, color: "#555" },
   satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
+  satirCift: { backgroundColor: "#ffffff" },
+  satirTek: { backgroundColor: "#e8f0fb" },
   baslik: { fontSize: 18, color: "#000" },
 });
