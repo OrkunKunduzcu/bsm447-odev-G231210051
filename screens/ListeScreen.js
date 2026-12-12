@@ -68,14 +68,14 @@ export default function ListeScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
         renderItem={({ item }) => (
-          <Pressable
+            <Pressable
             style={styles.satir}
             onPress={() => navigation.navigate("Detay", { mekan: item })}
           >
+            <View style={styles.daire}>
+              <Text style={styles.daireYazi}>{item.name.charAt(0).toUpperCase()}</Text>
+            </View>
             <Text style={styles.baslik}>{item.name}</Text>
-            <Text style={styles.altSatir}>
-              İklim: {item.climate && item.climate !== "TODO" ? item.climate : "Bilinmiyor"}
-            </Text>
           </Pressable>
         )}
       />
@@ -99,7 +99,29 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
   bos: { textAlign: "center", padding: 24, color: "#555" },
-  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
-  baslik: { fontSize: 20, fontWeight: "bold", color: "#1d4ed8" },
-  altSatir: { fontSize: 13, color: "#888", marginTop: 2 },
+  satir: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 14,
+    marginHorizontal: 12,
+    marginVertical: 6,
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  daire: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "#1d4ed8",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+  daireYazi: { color: "#fff", fontSize: 20, fontWeight: "bold" },
+  baslik: { fontSize: 18, color: "#000", flex: 1 },
 });
