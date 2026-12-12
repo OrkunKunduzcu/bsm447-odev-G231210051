@@ -72,10 +72,8 @@ export default function ListeScreen({ navigation }) {
             style={styles.satir}
             onPress={() => navigation.navigate("Detay", { mekan: item })}
           >
-            <Text style={styles.baslik} numberOfLines={1} ellipsizeMode="tail">
-              {item.name}
-            </Text>          
-            </Pressable>
+            <Text style={styles.baslik}>{item.name}</Text>
+          </Pressable>
         )}
       />
     </View>

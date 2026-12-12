@@ -80,9 +80,18 @@ export default function DetayScreen({ route }) {
   return (
     <View style={styles.kok}>
       <Text style={styles.baslik}>{mekan.name}</Text>
-      <Text style={styles.satir}>İklim: {goster(mekan.climate)}</Text>
-      <Text style={styles.satir}>Arazi: {goster(mekan.terrain)}</Text>
-      <Text style={styles.satir}>İlk film: {filmMetni}</Text>
+      <View style={styles.bilgiSatiri}>
+        <Text style={styles.etiket}>İklim</Text>
+        <Text style={styles.deger}>{goster(mekan.climate)}</Text>
+      </View>
+      <View style={styles.bilgiSatiri}>
+        <Text style={styles.etiket}>Arazi</Text>
+        <Text style={styles.deger}>{goster(mekan.terrain)}</Text>
+      </View>
+      <View style={styles.bilgiSatiri}>
+        <Text style={styles.etiket}>İlk film</Text>
+        <Text style={styles.deger}>{filmMetni}</Text>
+      </View>
 
       <Pressable
         style={[styles.dugme, kayitli && styles.dugmeKayitli]}
@@ -104,6 +113,15 @@ const styles = StyleSheet.create({
   kok: { flex: 1, backgroundColor: "#fff", padding: 16, gap: 8 },
   baslik: { fontSize: 24, fontWeight: "bold", color: "#000" },
   satir: { fontSize: 16, color: "#000" },
+    bilgiSatiri: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: "#eee",
+  },
+  etiket: { fontSize: 16, color: "#666" },
+  deger: { fontSize: 16, color: "#000", fontWeight: "600", flexShrink: 1, textAlign: "right", marginLeft: 12 },
   dugme: {
     marginTop: 16,
     padding: 14,
