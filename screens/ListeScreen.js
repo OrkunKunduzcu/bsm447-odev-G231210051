@@ -67,12 +67,15 @@ export default function ListeScreen({ navigation }) {
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
-        renderItem={({ item ,index}) => (
+        renderItem={({ item }) => (
           <Pressable
-            style={[styles.satir ,index % 2 === 0 ? styles.satirCift : styles.satirTek]}
+            style={styles.satir}
             onPress={() => navigation.navigate("Detay", { mekan: item })}
           >
             <Text style={styles.baslik}>{item.name}</Text>
+            <Text style={styles.altSatir}>
+              İklim: {item.climate && item.climate !== "TODO" ? item.climate : "Bilinmiyor"}
+            </Text>
           </Pressable>
         )}
       />
@@ -97,7 +100,6 @@ const styles = StyleSheet.create({
   },
   bos: { textAlign: "center", padding: 24, color: "#555" },
   satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: "#ddd" },
-  satirCift: { backgroundColor: "#ffffff" },
-  satirTek: { backgroundColor: "#e8f0fb" },
-  baslik: { fontSize: 18, color: "#000" },
+  baslik: { fontSize: 20, fontWeight: "bold", color: "#1d4ed8" },
+  altSatir: { fontSize: 13, color: "#888", marginTop: 2 },
 });
